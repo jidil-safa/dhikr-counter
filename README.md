@@ -1,16 +1,54 @@
-# React + Vite
+# Dhikr Counter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Dhikr Counter web application built using React and Supabase.
 
-Currently, two official plugins are available:
+This application helps users manage their daily Dhikr activities, track counts, set targets, and view their Dhikr history.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- User Login and Signup
+- Dhikr Counter
+- Add, Edit, and Delete Dhikr Records
+- My Dhikr Management
+- Dhikr History
+- Supabase Database Integration
+- User Authentication
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
+- React
+- JavaScript
+- Vite
+- Supabase
+- CSS
+- Git and GitHub
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+1. Clone the repository.
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+## Environment Variables
+
+Create a `.env` file in the project root and add your Supabase credentials:
+
+```env
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
+```
+
+Never upload your actual `.env` file or credentials to GitHub.
+
+## React + Vite
+
+This project uses React with Vite for a fast development experience and Hot Module Replacement (HMR).
