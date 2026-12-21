@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react'
 import supabase from './supabaseClient'
 import MyDhikr from './MyDhikr'
 import History from './History'
+import Settings from './Settings'
 
 function Sidebar({ currentPage, setCurrentPage }) {
   return (
@@ -37,7 +38,12 @@ function Sidebar({ currentPage, setCurrentPage }) {
           History
         </div>
 
-        <div className="nav-item">
+        <div
+          className={`nav-item ${currentPage === 'Settings' ? 'active' : ''}`}
+          onClick={() => {
+            setCurrentPage('Settings')
+          }}
+        >
           <span>⚙</span>
           Settings
         </div>
@@ -309,7 +315,12 @@ function App() {
             <History userId={session.user.id} />
           )}
 
+          {currentPage === 'Settings' && (
+            <Settings user={session.user} />
+          )}
+
           <button
+            className="logout-button"
             onClick={async () => {
               const { error } = await supabase.auth.signOut()
 

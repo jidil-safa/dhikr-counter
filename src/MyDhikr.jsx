@@ -52,13 +52,13 @@ function MyDhikr({ records, onAdd, onEdit, onDelete }) {
   }
 
   return (
-    <div>
+    <div className="my-dhikr-page">
       <h1>My Dhikr</h1>
 
       <p>Manage your daily Dhikr records.</p>
 
       {/* Add Dhikr Form */}
-      <form onSubmit={handleSubmit}>
+      <form className="add-dhikr-form" onSubmit={handleSubmit}>
         <h2>Add New Dhikr</h2>
 
         <input
@@ -75,7 +75,9 @@ function MyDhikr({ records, onAdd, onEdit, onDelete }) {
           onChange={(e) => setTarget(e.target.value)}
         />
 
-        <button type="submit">Add Dhikr</button>
+        <button className="add-dhikr-button" type="submit">
+          Add Dhikr
+        </button>
       </form>
 
       {/* Dhikr Records */}
@@ -101,14 +103,21 @@ function MyDhikr({ records, onAdd, onEdit, onDelete }) {
                   placeholder="Target"
                 />
 
-                <button type="submit">Save Changes</button>
+                <button className="save-dhikr-button" type="submit">
+                  Save Changes
+                </button>
 
-                <button type="button" onClick={cancelEditing}>
+                <button
+                  className="cancel-dhikr-button"
+                  type="button"
+                  onClick={cancelEditing}
+                >
                   Cancel
                 </button>
               </form>
             ) : (
               <button
+                className="edit-dhikr-button"
                 type="button"
                 onClick={() => startEditing(record)}
               >
@@ -118,6 +127,7 @@ function MyDhikr({ records, onAdd, onEdit, onDelete }) {
 
             {/* Delete Button */}
             <button
+              className="delete-dhikr-button"
               type="button"
               onClick={() => {
                 const confirmed = window.confirm(

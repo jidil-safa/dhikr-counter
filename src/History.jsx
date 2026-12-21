@@ -26,24 +26,40 @@ function History({ userId }) {
   }, [userId])
 
   return (
-    <div>
-      <h1>Dhikr History</h1>
-      <p>View your previous Dhikr activities.</p>
+    <div className="history-page">
+      <div className="page-heading">
+        <h1>Dhikr History</h1>
+        <p>View and track your previous Dhikr activities.</p>
+      </div>
+
+      <div className="history-summary">
+        <h3>Total Activities</h3>
+        <h2>{historyRecords.length}</h2>
+      </div>
 
       {historyRecords.length === 0 ? (
-        <p>No history available yet.</p>
+        <div className="history-empty">
+          <h2>No History Yet</h2>
+          <p>Your Dhikr activities will appear here when you start counting.</p>
+        </div>
       ) : (
-        <div className="dhikr-list">
+        <div className="history-list">
           {historyRecords.map((item) => (
-            <div className="dhikr-counter-card" key={item.id}>
-              <h2>{item.dhikr_name}</h2>
-
-              <p>Activity: {item.action}</p>
-
-              <p>Count after activity: {item.count_after}</p>
+            <div className="history-card" key={item.id}>
+              <div className="history-card-header">
+                <h2>{item.dhikr_name}</h2>
+                <span className={`history-action ${item.action}`}>
+                  {item.action}
+                </span>
+              </div>
 
               <p>
-                Date: {new Date(item.created_at).toLocaleString()}
+                <strong>Count after activity:</strong> {item.count_after}
+              </p>
+
+              <p>
+                <strong>Date:</strong>{' '}
+                {new Date(item.created_at).toLocaleString()}
               </p>
             </div>
           ))}
